@@ -1,8 +1,10 @@
-# Multi-Modal Plant Biomass Prediction
+# Estimating lettuce biomass from images
 
-This project predicts lettuce shoot dry weight (`DryWeightShoot`) from paired RGB and depth images. The solution treats biomass estimation as a signal-isolation problem: first remove irrelevant background pixels, then calculate interpretable plant measurements, and finally combine those measurements with learned visual representations in a multi-modal neural network.
+I designed a neural network to estimate lettuce shoot dry weight without harvesting the plant. Predictions were off by 0.55 grams on average.
 
-The final system achieved a reported **5-fold out-of-fold Mean Absolute Error (MAE) of 0.5467**.
+I combined colour photos with depth images to capture both leaf area and plant height. I measured the average absolute error across five validation folds.
+
+[Part one](part1.py) separates the plant from the background. [Part two](part2.py) combines measurements from the segmented plant with features that LettuceNet learns from the whole plant and close-up crops.
 
 ## Project objective
 
